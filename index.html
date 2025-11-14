@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPFS + Blockchain Image Storage</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Import maps for module resolution -->
+    <script type="importmap">
+    {
+        "imports": {
+            "ethers": "https://cdn.skypack.dev/ethers@6.9.0",
+            "ipfs-http-client": "https://cdn.skypack.dev/ipfs-http-client@60.0.1"
+        }
+    }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖼️ IPFS + Blockchain Image Storage</h1>
+            <p class="subtitle">Store images on IPFS and save hashes on Ethereum blockchain</p>
+        </header>
+
+        <div class="wallet-section">
+            <h2>Wallet Connection</h2>
+            <div class="wallet-info">
+                <p id="wallet-status">Not connected</p>
+                <button id="connect-wallet-btn" class="btn btn-primary">Connect Wallet</button>
+                <p id="wallet-address" class="wallet-address"></p>
+            </div>
+        </div>
+
+        <div class="contract-section">
+            <h2>Contract Setup</h2>
+            <div class="contract-info">
+                <input type="text" id="contract-address-input" placeholder="Enter contract address" class="input">
+                <button id="set-contract-btn" class="btn btn-secondary">Set Contract Address</button>
+                <p id="contract-status"></p>
+            </div>
+        </div>
+
+        <div class="upload-section">
+            <h2>Upload Image</h2>
+            <div class="upload-area" id="upload-area">
+                <input type="file" id="image-input" accept="image/*" style="display: none;">
+                <div class="upload-placeholder">
+                    <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <p>Click to select an image or drag and drop</p>
+                </div>
+            </div>
+            <div id="preview-container" class="preview-container" style="display: none;">
+                <img id="image-preview" alt="Preview">
+                <button id="upload-btn" class="btn btn-primary">Upload to IPFS & Store on Blockchain</button>
+            </div>
+            <div id="upload-status" class="status-message"></div>
+        </div>
+
+        <div class="retrieve-section">
+            <h2>Retrieve Image</h2>
+            <div class="retrieve-controls">
+                <input type="text" id="hash-input" placeholder="Enter IPFS hash or index" class="input">
+                <button id="retrieve-btn" class="btn btn-primary">Retrieve Image</button>
+            </div>
+            <div id="retrieved-container" class="retrieved-container" style="display: none;">
+                <img id="retrieved-image" alt="Retrieved image">
+                <div class="image-info">
+                    <p><strong>IPFS Hash:</strong> <span id="info-hash"></span></p>
+                    <p><strong>Owner:</strong> <span id="info-owner"></span></p>
+                    <p><strong>Timestamp:</strong> <span id="info-timestamp"></span></p>
+                </div>
+            </div>
+            <div id="retrieve-status" class="status-message"></div>
+        </div>
+
+        <div class="images-section">
+            <h2>Stored Images</h2>
+            <button id="refresh-btn" class="btn btn-secondary">Refresh List</button>
+            <div id="images-list" class="images-list"></div>
+        </div>
+    </div>
+
+    <script type="module" src="src/app.js"></script>
+</body>
+</html>
+
